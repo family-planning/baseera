@@ -609,7 +609,7 @@ function cylSvg(f){var ar=isAr(),W=560,H=340,N=f.N||0,cats=f.cats.slice(),n=cats
    sv+='<path d="M'+x0+' '+ty+' L'+x0+' '+by+' A'+(cw/2)+' '+ry+' 0 0 0 '+x1+' '+by+' L'+x1+' '+ty+' Z" fill="url(#cfc)"/>';
    sv+='<ellipse cx="'+cx+'" cy="'+ty+'" rx="'+(cw/2)+'" ry="'+ry+'" fill="#1f6f87" stroke="#15506a" stroke-width="1"/>'}
   var lab='('+(N?pcs[i].toFixed(1):'0.0')+'%)',hy=ty-(bh>0?ry:0),h1=n>4?16:19,h2=n>4?12:14,hs='font-weight="700" fill="#12303d" stroke="#fff4d6" stroke-width="3" paint-order="stroke" text-anchor="middle" direction="ltr" font-family="Arial,Tahoma,sans-serif"';
-  sv+='<text x="'+cx+'" y="'+(hy-8)+'" font-size="'+h1+'" '+hs+'>'+(N?pcs[i].toFixed(1):'0.0')+'%</text>';
+  sv+='<text x="'+cx+'" y="'+(hy-h2-9)+'" font-size="'+h1+'" '+hs+'>'+vals[i]+'</text><text x="'+cx+'" y="'+(hy-6)+'" font-size="'+h2+'" '+hs.replace('font-weight="700"','font-weight="400"')+'>'+lab+'</text>';
   var ft=FT2[i],ls=ft.lines,bw2=Math.min(gw-4,ft.w+14),bh2=ls.length*(fs2+4)+8,lx=cx-dx/2-bw2/2,ly=fy+8;
   sv+='<rect x="'+(lx+2)+'" y="'+(ly+2)+'" width="'+bw2+'" height="'+bh2+'" fill="#bdb49a"/><rect x="'+lx+'" y="'+ly+'" width="'+bw2+'" height="'+bh2+'" fill="#fffaf0" stroke="#555" stroke-width="1"/>';
   ls.forEach(function(t,li){sv+='<text x="'+(cx-dx/2)+'" y="'+(ly+fs2+2+li*(fs2+4))+'" text-anchor="middle" font-size="'+fs2+'" font-weight="700" fill="#111" direction="'+(ar?'rtl':'ltr')+'">'+E(t)+'</text>'})});

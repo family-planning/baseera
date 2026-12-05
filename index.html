@@ -2593,4 +2593,43 @@ document.getElementById('bzX').onclick=function(){bar.style.display='none';try{l
 <script>(function(){var ids=['basira-upd','basira-inst','bzI'],last='';function cur(){for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e&&getComputedStyle(e).display!=='none')return e}return null}
 function fit(){var v='';if(window.matchMedia&&matchMedia('(max-width:899px)').matches){var e=cur();if(e)v=(Math.ceil(e.getBoundingClientRect().height)+16)+'px'}if(v!==last){last=v;document.body.style.paddingTop=v}}
 setInterval(fit,300);window.addEventListener('resize',fit);fit()})();</script>
+<script id="bz-nav">(function(){try{
+if(window.__bzNav)return;window.__bzNav=1;
+var SUP=false,KEY=null,STACK=[];
+function isRes(){return !!document.getElementById('again')}
+function vw(){return (typeof window.view==='string'&&window.view)?window.view:'home'}
+function curI(){return (typeof window.idx==='number')?window.idx:0}
+function mk(v,i){return {bz:1,v:v,i:i}}
+function keyOf(v,i){return v+(v==='find'?(isRes()?'|R':'|Q'):'')}
+function sync(){
+ if(SUP)return;
+ var v=vw(),i=curI(),k=keyOf(v,i),s=mk(v,i);
+ try{
+  if(KEY===null){history.replaceState(s,'');STACK=[s]}
+  else if(k!==KEY){history.pushState(s,'');STACK.push(s)}
+  else{history.replaceState(s,'');if(STACK.length)STACK[STACK.length-1]=s;else STACK=[s]}
+ }catch(e){
+  if(KEY===null)STACK=[s];else if(k!==KEY)STACK.push(s);else if(STACK.length)STACK[STACK.length-1]=s;else STACK=[s]
+ }
+ KEY=k;
+}
+function apply(s){
+ if(!s||!s.v)return;
+ SUP=true;
+ try{
+  if(s.v==='find'&&typeof s.i==='number')window.idx=s.i;
+  var b=document.querySelector('#nav button[data-v="'+s.v+'"]');
+  if(b)b.click();
+ }catch(e){}
+ SUP=false;KEY=keyOf(s.v,(typeof s.i==='number'?s.i:0));
+}
+window.addEventListener('popstate',function(e){var s=e.state;if(!s||!s.bz)return;apply(s);STACK=[s]});
+window.__bzBack=function(){
+ if(STACK.length>1){STACK.pop();apply(STACK[STACK.length-1]);return '1'}
+ return '0'
+};
+var ab=document.getElementById('app');
+if(ab&&window.MutationObserver)new MutationObserver(function(){setTimeout(sync,0)}).observe(ab,{childList:true,subtree:true});
+setTimeout(sync,0);
+}catch(e){}})();</script>
 </body></html>

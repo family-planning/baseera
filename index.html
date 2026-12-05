@@ -594,13 +594,13 @@ function pieSvg(f){var ar=isAr(),A=function(a,e){return ar?a:e},W=720,H=400,cx=a
 function cylSvg(f){var ar=isAr(),W=560,H=340,N=f.N||0,cats=f.cats.slice(),n=cats.length;
  var vals=cats.map(function(c){return c.c||0}),pcs=vals.map(function(v){return N?Math.round(v/N*1000)/10:0}),mx=Math.max.apply(null,pcs.concat([1])),
  step=mx<=10?2:mx<=20?5:mx<=50?10:20,tp=Math.max(step*2,(Math.floor(mx/step)+1)*step);if(tp>100)tp=100;
- var fs=n>5?13:n>4?15:17,lw=n>5?9:n>4?11:n>3?13:16,dx=34,dy=24,fx0=58,fx1=500,SFa='Georgia,\'Times New Roman\',Times,serif',FT0=cats.map(function(c){return fitLab(c.l,(fx1-fx0)/n-16,fs,SFa)}),fs2=Math.min.apply(null,FT0.map(function(q){return q.fs})),FT2=cats.map(function(c){return fitLab(c.l,(fx1-fx0)/n-16,fs2,SFa)}),fy=H-14-(Math.min(6,Math.max.apply(null,FT2.map(function(q){return q.lines.length})))*(fs2+4)+14),ph=fy-dy-54,
+ var fs=n>5?13:n>4?15:17,lw=n>5?9:n>4?11:n>3?13:16,dx=34,dy=24,fx0=74,fx1=500,SFa='Georgia,\'Times New Roman\',Times,serif',FT0=cats.map(function(c){return fitLab(c.l,(fx1-fx0)/n-16,fs,SFa)}),fs2=Math.min.apply(null,FT0.map(function(q){return q.fs})),FT2=cats.map(function(c){return fitLab(c.l,(fx1-fx0)/n-16,fs2,SFa)}),fy=H-14-(Math.min(6,Math.max.apply(null,FT2.map(function(q){return q.lines.length})))*(fs2+4)+14),ph=fy-dy-54,
  SF='Georgia,\'Times New Roman\',Times,serif',
  sv='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" style="width:100%;max-width:600px;height:auto" font-family="'+SF+'"><defs><linearGradient id="cfb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8e4"/><stop offset="1" stop-color="#efdcae"/></linearGradient><linearGradient id="cfc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1b5f76"/><stop offset=".45" stop-color="#2f8dac"/><stop offset="1" stop-color="#1a566c"/></linearGradient><linearGradient id="cff" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d7d4cf"/><stop offset="1" stop-color="#a9a6a0"/></linearGradient></defs><rect x="3" y="3" width="'+(W-6)+'" height="'+(H-6)+'" fill="url(#cfb)" stroke="#9a9a9a" stroke-width="1.5"/>';
  for(var g=0;g<=tp;g+=step){var y=fy-g/tp*ph;
   sv+='<line x1="'+fx0+'" y1="'+y+'" x2="'+(fx0+dx)+'" y2="'+(y-dy)+'" stroke="#8a8a8a"/>';
   if(g>0)sv+='<line x1="'+(fx0+dx)+'" y1="'+(y-dy)+'" x2="'+(fx1+dx)+'" y2="'+(y-dy)+'" stroke="#8a8a8a"/>';
-  sv+='<text x="'+(fx0-8)+'" y="'+(y+6)+'" text-anchor="end" font-size="17" fill="#222" direction="ltr">'+g+'</text>'}
+  sv+='<text x="'+(fx0-8)+'" y="'+(y+6)+'" text-anchor="end" font-size="15" fill="#222" direction="ltr">'+g+'%</text>'}
  sv+='<line x1="'+(fx0+dx)+'" y1="'+(fy-dy)+'" x2="'+(fx0+dx)+'" y2="'+(fy-dy-ph)+'" stroke="#8a8a8a"/>';
  sv+='<polygon points="'+fx0+','+fy+' '+fx1+','+fy+' '+(fx1+dx)+','+(fy-dy)+' '+(fx0+dx)+','+(fy-dy)+'" fill="url(#cff)" stroke="#8a8a8a"/>';
  var gw=(fx1-fx0)/n,cw=Math.min(78,gw*0.56),ry=cw*0.18;
@@ -609,11 +609,11 @@ function cylSvg(f){var ar=isAr(),W=560,H=340,N=f.N||0,cats=f.cats.slice(),n=cats
    sv+='<path d="M'+x0+' '+ty+' L'+x0+' '+by+' A'+(cw/2)+' '+ry+' 0 0 0 '+x1+' '+by+' L'+x1+' '+ty+' Z" fill="url(#cfc)"/>';
    sv+='<ellipse cx="'+cx+'" cy="'+ty+'" rx="'+(cw/2)+'" ry="'+ry+'" fill="#1f6f87" stroke="#15506a" stroke-width="1"/>'}
   var lab='('+(N?pcs[i].toFixed(1):'0.0')+'%)',hy=ty-(bh>0?ry:0),h1=n>4?16:19,h2=n>4?12:14,hs='font-weight="700" fill="#12303d" stroke="#fff4d6" stroke-width="3" paint-order="stroke" text-anchor="middle" direction="ltr" font-family="Arial,Tahoma,sans-serif"';
-  sv+='<text x="'+cx+'" y="'+(hy-h2-9)+'" font-size="'+h1+'" '+hs+'>'+vals[i]+'</text><text x="'+cx+'" y="'+(hy-6)+'" font-size="'+h2+'" '+hs.replace('font-weight="700"','font-weight="400"')+'>'+lab+'</text>';
+  sv+='<text x="'+cx+'" y="'+(hy-8)+'" font-size="'+h1+'" '+hs+'>'+(N?pcs[i].toFixed(1):'0.0')+'%</text>';
   var ft=FT2[i],ls=ft.lines,bw2=Math.min(gw-4,ft.w+14),bh2=ls.length*(fs2+4)+8,lx=cx-dx/2-bw2/2,ly=fy+8;
   sv+='<rect x="'+(lx+2)+'" y="'+(ly+2)+'" width="'+bw2+'" height="'+bh2+'" fill="#bdb49a"/><rect x="'+lx+'" y="'+ly+'" width="'+bw2+'" height="'+bh2+'" fill="#fffaf0" stroke="#555" stroke-width="1"/>';
   ls.forEach(function(t,li){sv+='<text x="'+(cx-dx/2)+'" y="'+(ly+fs2+2+li*(fs2+4))+'" text-anchor="middle" font-size="'+fs2+'" font-weight="700" fill="#111" direction="'+(ar?'rtl':'ltr')+'">'+E(t)+'</text>'})});
- return sv+'</svg>'}
+ sv+='<text x="16" y="'+(fy-dy/2-ph/2)+'" transform="rotate(-90 16 '+(fy-dy/2-ph/2)+')" text-anchor="middle" font-size="15" font-weight="700" fill="#333" direction="'+(ar?'rtl':'ltr')+'">'+E(ar?'النسبة المئوية للسيدات (%)':'Percentage of women (%)')+'</text><text x="'+(W-14)+'" y="24" text-anchor="end" font-size="14" fill="#333" direction="ltr">N = '+N+'</text>';return sv+'</svg>'}
 function figSvg(f){if(f.kind==='top')return pieSvg(f);if(f.kind==='fit')return cylSvg(f);var ar=isAr(),A=function(a,e){return ar?a:e},W=560,H=340,L=56,R=12,T=46,B=84,pw=W-L-R,ph=H-B-T,top3=f.kind==='top',G=f.cats.map(function(c){return{l:c.l,v:top3?[c.c1]:[c.c]}}),ns=G[0].v.length,cols=ns===1?['#4f6fd6','#e07a3f','#3aa27f','#9a6bc4']:['#4f6fd6','#e07a3f'];
  var mx=Math.max.apply(null,[].concat.apply([],G.map(function(g){return g.v}))),step=mx<=5?1:mx<=10?2:mx<=25?5:mx<=50?10:mx<=100?20:Math.pow(10,Math.floor(Math.log(mx)/Math.LN10)),tp=(Math.floor(mx/step)+1)*step,
  sv='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" style="width:100%;max-width:600px;height:auto" font-family="Tahoma,Arial,sans-serif" font-size="12">';

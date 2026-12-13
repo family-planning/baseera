@@ -1947,7 +1947,7 @@ var CHI=[['<circle cx="8" cy="8" r="6"/><path d="M5 8l2 2 4-4"/>',L('ترشيح 
   var fill=function(){s.querySelector('h1').textContent=U.site_title_ar;s.querySelector('.tg').textContent=U.tagline_ar;s.querySelector('.sb').textContent=L('ابدئي الآن');
    s.querySelector('.chs').innerHTML=CHI.map(function(c,i){return'<span class="ch" style="animation-delay:'+(3+i*.15)+'s"><svg viewBox="0 0 16 16" aria-hidden="true">'+c[0]+'</svg>'+esc(c[1])+'</span>'}).join('');
    s.querySelector('.lgb').textContent=LANG==='ar'?'EN':L('عربي')};
-  fill();document.body.appendChild(s);
+  fill();if(s.parentNode!==document.body)document.body.appendChild(s);
   s.querySelector('.lgb').addEventListener('click',function(){$('#lg').click();fill();s.setAttribute('dir',LANG==='ar'?'rtl':'ltr')});
   var done=function(){s.classList.add('out');setTimeout(function(){s.remove()},900)};
   s.querySelector('.sb').addEventListener('click',done);

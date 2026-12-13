@@ -1556,7 +1556,7 @@ var resolvedC={};
 function nextConflict(){var list=conflictsFor(raw);for(var i=0;i<list.length;i++){if(!resolvedC[list[i].k])return list[i]}return null}
 function conflictView(cf){
  var h='<div class="card">'+(cf.title===''?'':'<h2>'+L(cf.title||'لا يمكن تحقيق الاختيارين معاً')+'</h2>');
- h+='<p class="hint" style="margin:8px 0 0">'+esc(L(cf.prompt))+'</p>';
+ h+=(cf.title===''?'<h2 style="margin:10px 0 0">'+esc(L(cf.prompt))+'</h2>':'<p class="hint" style="margin:8px 0 0">'+esc(L(cf.prompt))+'</p>');
  h+='<div class="notes" style="margin-top:12px">'+cf.answers.map(function(a){return'<p class="note info">'+esc(L(a))+'</p>'}).join('')+'</div>';
  h+='<div style="display:grid;gap:10px;margin-top:14px">'+cf.labels.map(function(l,i){return'<button data-cf="'+i+'">'+esc(L(l))+'</button>'}).join('')+'</div>';
  h+='<p class="hint" style="margin-top:10px">'+L('بعد اختيارك يكمل الموقع إلى ترشيح الوسائل.')+'</p></div>';

@@ -2755,6 +2755,7 @@ function latest(){
   }catch(e){return Promise.resolve(null)}
 }
 function showUpdate(run){show('upd',run)}
+function hasCtl(){try{return !!(navigator.serviceWorker&&navigator.serviceWorker.controller)}catch(e){return false}}
 function ensureReg(){
   if(!('serviceWorker' in navigator))return Promise.resolve(null);
   var p;
@@ -2762,7 +2763,7 @@ function ensureReg(){
   return p.then(function(r){return r||(location.protocol==='file:'?null:navigator.serviceWorker.register('sw.js'))}).then(function(r){
     if(r&&r.addEventListener&&!r.__icWatch){
       r.__icWatch=1;
-      r.addEventListener('updatefound',function(){setTimeout(function(){if(r.waiting||r.installing)showUpdate(applyUpdate(r))},800)});
+      r.addEventListener('updatefound',function(){setTimeout(function(){if((r.waiting||r.installing)&&standalone()&&hasCtl())showUpdate(applyUpdate(r))},800)});
     }
     return r;
   }).catch(function(){return null});
@@ -2777,10 +2778,10 @@ function decidePwa(){
   if(!('serviceWorker' in navigator)){hide();return}
   ensureReg().then(function(reg){
     if(!reg){hide();return}
-    if(reg.waiting){showUpdate(applyUpdate(reg));return}
+    if(reg.waiting&&hasCtl()){showUpdate(applyUpdate(reg));return}
     var upd=function(){showUpdate(applyUpdate(reg))};
     try{
-      reg.update().then(function(){setTimeout(function(){if(reg.waiting||reg.installing)upd();else hide()},1200)}).catch(function(){hide()});
+      reg.update().then(function(){setTimeout(function(){if((reg.waiting||reg.installing)&&hasCtl())upd();else hide()},1200)}).catch(function(){hide()});
     }catch(e){hide()}
   });
 }

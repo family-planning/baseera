@@ -2700,7 +2700,7 @@ function en(){return document.documentElement.lang==='en'}
 function T(p){return p[en()?1:0]}
 var ua=navigator.userAgent||'';
 var ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-var dp=null,box=null,btn=null,note=null,mode=null;
+var box=null,btn=null,note=null,mode=null;
 function standalone(){try{return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){return false}}
 function appVer(){
   try{if(window.BaseeraApp&&window.BaseeraApp.version)return String(window.BaseeraApp.version)}catch(e){}
@@ -2786,7 +2786,6 @@ function decidePwa(){
   });
 }
 function showInstall(){
-  if(dp){show('inst',function(){var p=dp;dp=null;try{p.prompt()}catch(e){}if(p.userChoice)p.userChoice.then(function(){setTimeout(decide,600)},function(){setTimeout(decide,600)})});return}
   if(ios){show('inst',function(){if(note){note.textContent=T(S.ios);note.style.display='block'}});return}
   show('inst',apk);
 }
@@ -2804,8 +2803,7 @@ function decide(){
   if(standalone()){decidePwa();return}
   showInstall();
 }
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;if(!inApp()&&!standalone())showInstall()});
-window.addEventListener('appinstalled',function(){dp=null;hide()});
+
 try{new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}catch(e){}
 ensureReg();
 var ticks=0,t=setInterval(function(){

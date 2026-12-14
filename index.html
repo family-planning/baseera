@@ -2786,7 +2786,19 @@ function decidePwa(){
   });
 }
 function showInstall(){
-  if(ios){show('inst',function(){if(note){note.textContent=T(S.ios);note.style.display='block'}});return}
+  if(ios){
+    show('inst',function(){
+      var tip=function(){if(note){note.textContent=T(S.ios);note.style.display='block'}};
+      try{
+        if(navigator.share){
+          navigator.share({title:'بصيرة',url:location.href}).then(function(){},tip);
+          return;
+        }
+      }catch(e){}
+      tip();
+    });
+    return;
+  }
   show('inst',apk);
 }
 function decide(){

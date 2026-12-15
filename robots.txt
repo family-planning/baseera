@@ -45,4 +45,8 @@ User-agent: Kangaroo Bot
 User-agent: PanguBot
 Disallow: /
 
+User-agent: ia_archiver
+User-agent: ia_archiver-web.archive.org
+Disallow: /
+
 Sitemap: https://family-planning.github.io/baseera/sitemap.xml

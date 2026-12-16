@@ -394,7 +394,7 @@ nav .nb{position:absolute;top:2px;inset-inline-end:2px;font-size:.6rem;padding:2
 <script>
 /* بصيرة: إحصاء مجهول + لوحة إدارة ثنائية اللغة (#admin) */
 var BSR=(function(){
-var URL_='',sid=rnd(),code=mkCode(),opened=[],DATA=null,LAST=null,lastSig='',LASTRES=null;
+var URL_='https://script.google.com/macros/s/AKfycbw_d4JisGAjRRxCPOadoGAQOdesVoZq51ILaVE-08ovmf9O4QleYzWsS6Q-U5027Fo0kA/exec',sid=rnd(),code=mkCode(),opened=[],DATA=null,LAST=null,lastSig='',LASTRES=null;
 function mkCode(){var al='ABCDEFGHJKMNPQRSTUVWXYZ23456789',o='';try{var a=new Uint8Array(5);crypto.getRandomValues(a);for(var i=0;i<5;i++)o+=al[a[i]%al.length]}catch(e){for(var j=0;j<5;j++)o+=al[Math.floor(Math.random()*al.length)]}return o}
 function normCode(c){return String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5)}
 function rnd(){try{var a=new Uint8Array(8);crypto.getRandomValues(a);return Array.prototype.map.call(a,function(x){return('0'+x.toString(16)).slice(-2)}).join('')}catch(e){return String(Math.random()).slice(2,18)}}
